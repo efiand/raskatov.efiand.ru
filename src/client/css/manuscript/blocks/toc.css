@@ -14,7 +14,7 @@
 	display: flex;
 	gap: 0.375rem;
 	align-items: flex-end;
-	text-decoration: none;
+	text-decoration-line: none;
 }
 
 .toc__link::before {

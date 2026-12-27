@@ -10,7 +10,7 @@
 	min-height: 1.5rem;
 	padding: 0 0.75rem;
 	font-size: 0.8rem;
-	text-decoration: none;
+	text-decoration-line: none;
 	outline: none;
 	background-color: var(--color-sticky);
 	border-radius: 0.0625rem 0.0625rem 0 0;

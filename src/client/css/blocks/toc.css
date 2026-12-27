@@ -13,7 +13,7 @@
 	display: block;
 	padding: 0.5rem 1rem 0.5rem 2rem;
 	text-indent: -1rem;
-	text-decoration: none;
+	text-decoration-line: none;
 	background-color: var(--color-back);
 }
 
