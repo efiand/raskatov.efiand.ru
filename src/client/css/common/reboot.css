@@ -1,0 +1,21 @@
+/* Нормализация (margin, списки, p, движение) — в core common/global.core.css;
+   здесь только хостовое: типографика body, заголовки, переход ссылок. */
+html {
+	--color-white: #ffffff;
+}
+
+body {
+	font-family: var(--font-sans-serif);
+	line-height: 1.5rem;
+	color: var(--color-black);
+}
+
+h1,
+h2 {
+	font-weight: 400;
+	text-align: center;
+}
+
+a {
+	transition: var(--transition);
+}
