@@ -1,8 +1,11 @@
+/// <reference path="../../../src/types/view.d.ts" />
+
 import { readFile } from 'node:fs/promises';
 import { cwd } from 'node:process';
 import { BOOKS, WORK_DATA } from '#common/constants.js';
 import { renderCopyright } from '#common/templates/copyright.js';
 import { getEmailLink } from '#core/common/lib/get-email-link.js';
+import { quoteText } from '#core/common/lib/quote-text.js';
 import { resolveSourcePublishedTime } from '#core/common/lib/resolve-source-published-time.js';
 import { getSiteConfig } from '#core/common/lib/site-config.js';
 import { renderDocumentTitle } from '#core/common/templates/document-title.js';
@@ -33,32 +36,34 @@ async function getWorkPage({ book, slug, description, isManuscript = false }) {
 		fallback: pubDate || new Date().toISOString(),
 		sourcePath,
 	});
-	const reviewBlock = isManuscript
+	const reviewTemplate = isManuscript
 		? ''
 		: /* html */ `
 			<div class="content content--centered _separated-lg">
-				<a class="text-link" href="${getEmailLink({ subject: `Отзыв на произведение «${title}»` })}">Оставить отзыв</a>
-				<div class="small-text">Нажимая на кнопку, вы соглашаетесь с <a class="text-link" href="/privacy">Политикой обработки персональных данных</a>.</div>
+				<a class="text-link" href="${getEmailLink({ subject: `Отзыв на произведение ${quoteText(title)}` })}">Оставить отзыв</a>
+				<div class="_small">Нажимая на кнопку, вы соглашаетесь с <a class="text-link" href="/privacy">Политикой обработки персональных данных</a>.</div>
 			</div>
 		`;
 
 	return {
 		articleWork: {
-			bookId: book,
+			// `bookSlug` — слаг страницы сборника, он же фрагмент `@id` серии в
+			// `articleSeries`. Год копирайта отдельным полем не даётся: ядро выводит его из
+			// `createdTime`.
+			bookSlug: book,
 			bookTitle: BOOKS[book],
-			copyrightYear: year,
 			createdTime: date,
 		},
-		description: `${description} «${title}».`,
+		description: `${description} ${quoteText(title)}.`,
 		documentTitle: renderDocumentTitle([title, BOOKS[book]]),
 		heading: title,
 		ogType: 'article',
 		pageTemplate: /* html */ `
-			<div class="content content--${book === 'poem' ? 'poem layout__verse' : 'prose'} layout__text">
+			<div class="content content--${book === 'poem' ? 'poem' : 'prose'} layout__text">
 				${cache[key]}
 				${renderTimeTag({ className: 'time _separated', date })}
 			</div>
-			${reviewBlock}
+			${reviewTemplate}
 			${renderCopyright({ isManuscript, pathname: `/${book}/${slug}`, year })}
 		`,
 		publishedTime,

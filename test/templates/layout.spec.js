@@ -8,11 +8,11 @@ import { getSiteConfig } from '#core/common/lib/site-config.js';
 const base = {
 	heading: 'Heading',
 	isManuscript: false,
-	pageTemplate: '<p>content</p>',
+	pageTemplate: /* html */ `<p>content</p>`,
 	pathname: '/poem/prekrasnaya-pora',
 };
 
-describe('Шаблоны/layout', () => {
+describe('Шаблоны/Компоновка', () => {
 	test('На общих страницах скрывает адрес автора', () => {
 		const result = renderLayout({ ...base, pathname: '/privacy' });
 
@@ -47,14 +47,14 @@ describe('Шаблоны/layout', () => {
 	test('Метка сборника идёт кикером перед h1, заголовок произведения получает класс', () => {
 		const result = renderLayout({ ...base, seriesLabel: 'Стихотворения' });
 
-		assert.match(result, /<p class="layout__series">Стихотворения<\/p>/);
-		assert.match(result, /<h1 class="layout__title">Heading<\/h1>/);
+		assert.match(result, /<p class="layout__title">Стихотворения<\/p>/);
+		assert.match(result, /<h1 class="layout__subtitle">Heading<\/h1>/);
 	});
 
-	test('Без метки сборника заголовок страницы получает класс layout__series', () => {
+	test('Без метки сборника заголовок страницы получает класс layout__title', () => {
 		const result = renderLayout(base);
 
-		assert.match(result, /<h1 class="layout__series">Heading<\/h1>/);
-		assert.doesNotMatch(result, /<p class="layout__series">/);
+		assert.match(result, /<h1 class="layout__title">Heading<\/h1>/);
+		assert.doesNotMatch(result, /<p class="layout__title">/);
 	});
 });

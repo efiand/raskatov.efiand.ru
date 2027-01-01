@@ -12,6 +12,10 @@ html {
 	--font-serif: "Georgia", serif;
 	--icon-toc: url("../../icons/toc.svg");
 	--shadow: inset -2px 2px #0000004d, -1px 1px 1px #ffffff80;
+	/* Мелкий ярус понижает только кегль: межстрочный остаётся ритмом `body`, ядровой дефолт —
+	   отношение к собственному кеглю, он сжимает строки мини-текста. */
+	--small-font-size: 0.75rem;
+	--small-line-height: 1.5rem;
 
 	font-size: 14px;
 }
@@ -20,7 +24,7 @@ a {
 	outline: none;
 	border-radius: 0.25rem;
 	box-shadow: inset 0 0 0 2px transparent;
-	transition-property: text-decoration-color, color, background-color, border-color, opacity, box-shadow;
+	transition-property: text-decoration-color, color, background-color, box-shadow;
 }
 
 ::selection {

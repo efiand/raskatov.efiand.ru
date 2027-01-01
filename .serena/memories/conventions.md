@@ -1,24 +1,5 @@
 # Conventions (host-level)
 
-Стиль/формат наследуются из site-core (`biome.core.json`); в хосте не дублировать правила core (junction `agents/site-core/`). Ниже — специфика хоста.
+Конвенции проекта живут в каталоге конвенций, а не в памяти Serena: shared-правила — junction [`agents/site-core/`](../../agents/site-core/), хостовые дополнения — [`agents/project.md`](../../agents/project.md) (структура, алиасы импортов, легализованные исключения стилей и ассетов), тесты — [`agents/testing.md`](../../agents/testing.md), политика — [`agents/privacy.md`](../../agents/privacy.md).
 
-## Import-map алиасы
-
-Алиасы `#common/*`→`app/common`, `#server/*`→`app/server`, `#client/*`→`src/client`, `#core/*`→site-core. Объявлены синхронно в ТРЁХ местах — при добавлении нового префикса править все три:
-
-1. `package.json` → `imports`
-2. `tsconfig.json` → `compilerOptions.paths`
-3. `rolldown.config.js` → `resolve.alias` (только для client-бандла; там хватает `#common`/`#core`)
-   Внутри хоста импорты — только через алиасы, относительные `../../` в app/src не использовать.
-
-## Код
-
-- `.js`, ESM, именованные экспорты блоком в конце файла: `export { a, b };`.
-- Типизация через JSDoc (`/** @type {RouteMethod} */`, `@type {LayoutData}` и т.п.), не TS-файлы. Доменные типы — `src/types/view.d.ts`.
-- HTML-шаблоны — template literals с комментарием `/* html */` перед строкой.
-- Роуты-обработчики — объекты `{ GET(params) { return { page: LayoutData } } }`; бизнес-логика сборки страницы вынесена в `lib/` (`getWorkPage`), роут тонкий. См. `mem:routes`.
-- prettier-конфиг: табы, двойные кавычки (см. `.editorconfig`/biome core).
-
-## Тесты
-
-`test/` зеркалит `app/`: `routes/`, `templates/`, `server/`, `integration/`. Project-specific сценарии (manuscript, книги, hyphenate, privacy/mailto) — покрывать в соответствующих `*.spec.js`; общие хелперы — из `#core/test-helpers/*`.
+Форматирование — Biome по `site-core/config/biome.core.json` (`npm run lint:fix`); prettier в проекте не используется и не настроен.

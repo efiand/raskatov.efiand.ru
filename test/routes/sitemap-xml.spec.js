@@ -7,7 +7,7 @@ import { createRouteParams } from '#core/test-helpers/route-params.js';
 import '#server/lib/app.js';
 import { sitemapXmlRoute } from '#server/routes/sitemap-xml.js';
 
-describe('Маршруты/sitemap-xml', () => {
+describe('Маршруты/sitemap.xml', () => {
 	test('Исключает зеркало рукописи из sitemap', async () => {
 		const { baseUrl } = getSiteConfig();
 		const { template } = await sitemapXmlRoute.GET(createRouteParams());

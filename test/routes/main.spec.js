@@ -6,7 +6,7 @@ import { getSiteConfig } from '#core/common/lib/site-config.js';
 import { createRouteParams } from '#core/test-helpers/route-params.js';
 import { mainRoute } from '#server/routes/main.js';
 
-describe('Маршруты/main', () => {
+describe('Маршруты/Главная', () => {
 	test('Основное издание включает промо-блок и обычные ссылки содержания', async () => {
 		const { page } = await mainRoute.GET(createRouteParams());
 		const template = (page?.pageTemplate ?? '').replaceAll('\u00AD', '');

@@ -1,3 +1,5 @@
+/// <reference path="../../src/types/view.d.ts" />
+
 /** @type {Record<Book, string>} */
 const BOOKS = {
 	poem: 'Стихотворения',

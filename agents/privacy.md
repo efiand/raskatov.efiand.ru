@@ -5,7 +5,7 @@
 ## Контент и роут
 
 - Текст политики — [`../app/common/data/privacy.html`](../app/common/data/privacy.html); дата редакции — `privacyRevisionDate` в [`../app/common/configure-site.js`](../app/common/configure-site.js), в роуте [`../app/server/routes/privacy.js`](../app/server/routes/privacy.js) — `renderTimeTag` (`#core/common/templates/time.js`).
-- Разметка страницы — `<div class="content content--prose">` (prose inner-page).
+- Разметка страницы — `<div class="content content--prose layout__text">`: блок `content` из core, позиционирование в потоке — элемент родительского блока (`layout__text`).
 - Ссылка «Политика конфиденциальности» в футере — [`renderCopyright`](../app/common/templates/copyright.js) на всех страницах, кроме `/privacy`.
 
 ## Применимые дополнения

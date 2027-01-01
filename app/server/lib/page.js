@@ -11,6 +11,17 @@ const BOOK_FONT_PRELOAD_TEMPLATE = /* html */ `
 	<link href="/fonts/verdana-400-italic.woff2" rel="preload" as="font" type="font/woff2" crossorigin="anonymous">
 `;
 
+// Переносы достаются только контенту: `hyphenateRu` переносит весь переданный HTML, а
+// `hyphens: none` разрыва по U+00AD не отменяет — мягкий перенос считается ручной точкой
+// разрыва и уважается при любом значении свойства. Поэтому служебные регионы называет издание:
+// ядро их разметки не знает. Центрированные строки и копирайт — узкий рубленый текст, а
+// заголовок разрывается по слогам независимо от ширины полосы.
+const CHROME_REGION_REGEXPS = [
+	/<div class="content content--centered[^"]*">[\s\S]*?<\/div>/gu,
+	/<h2[^>]*>[\s\S]*?<\/h2>/gu,
+	/<p class="layout__copyright[^"]*">[\s\S]*?<\/p>/gu,
+];
+
 const MANUSCRIPT_FONT_PRELOAD_TEMPLATE = /* html */ `
 	<link href="/fonts/tt-polls-400.woff2" rel="preload" as="font" type="font/woff2" crossorigin="anonymous">
 `;
@@ -39,7 +50,7 @@ function getPageAssetsOptions({ isManuscript = false }) {
 
 /** @type {(data: LayoutData) => Promise<string>} */
 async function renderPage({ headTemplate = '', isManuscript = false, pageTemplate = '', pathname = '', ...rest }) {
-	const hyphenatedPageTemplate = await hyphenateRu(pageTemplate);
+	const hyphenatedPageTemplate = await hyphenateRu(pageTemplate, { skipRegions: CHROME_REGION_REGEXPS });
 	const manuscriptUrl = pathname === '/' ? MANUSCRIPT_PREFIX : `${MANUSCRIPT_PREFIX}${pathname}`;
 	const editionHeadTemplate = isManuscript
 		? `${MANUSCRIPT_IMAGE_PRELOAD_TEMPLATE}${MANUSCRIPT_FONT_PRELOAD_TEMPLATE}`

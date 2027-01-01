@@ -4,7 +4,7 @@ import { getSiteConfig } from '#core/common/lib/site-config.js';
 import { renderCookieConsentSettingsControl } from '#core/common/templates/cookie-consent-settings-control.js';
 import { renderTimeTag } from '#core/common/templates/time.js';
 
-const heading = 'Политика обработки персональных данных';
+const PRIVACY_HEADING = 'Политика обработки персональных данных';
 let cache = '';
 
 const privacyRoute = {
@@ -15,13 +15,13 @@ const privacyRoute = {
 		}
 
 		const { privacyRevisionDate } = getSiteConfig();
-		const settingsControl = isManuscript
+		const cookieSettingsTemplate = isManuscript
 			? ''
 			: renderCookieConsentSettingsControl({ className: 'text-link', pathname: '/privacy' });
-		const settingsTemplate = settingsControl
+		const settingsTemplate = cookieSettingsTemplate
 			? /* html */ `
 					<div class="time _separated">
-						${settingsControl}
+						${cookieSettingsTemplate}
 					</div>
 				`
 			: '';
@@ -29,7 +29,7 @@ const privacyRoute = {
 		return {
 			page: {
 				description: 'Страница политики конфиденциальности.',
-				heading,
+				heading: PRIVACY_HEADING,
 				pageTemplate: /* html */ `
 					<div class="content content--prose layout__text">
 						${cache}

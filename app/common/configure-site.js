@@ -12,7 +12,7 @@ setSiteConfig({
 	projectTitle: 'Премиальный сборник Андрея Раскатова',
 	pubDate: new Date().toISOString(),
 	version: {
-		CSS: 4,
+		CSS: 5,
 		JS: 2,
 	},
 	yandexMetrikaId: 103961970,

@@ -62,7 +62,7 @@
 		0 0.1875rem 0.375rem rgba(0, 0, 0, 0.06);
 }
 
-.layout__series {
+.layout__title {
 	position: fixed;
 	transform: scale(0);
 }
@@ -73,7 +73,7 @@
 	text-align: center;
 }
 
-.layout__title {
+.layout__subtitle {
 	margin: 0 0 1.5rem;
 	font-size: 1.25rem;
 	line-height: inherit;
@@ -81,15 +81,18 @@
 	transform: translateY(-0.0625rem);
 }
 
-/* Стихотворный блок занимает ширину самой длинной строки. */
-.layout__verse {
-	display: table;
-	margin-inline: auto;
+/* Отступ между вступлением и первым титулом: у титулов маржины сверху обнулены. */
+.layout__text + .layout__subtitle {
+	margin-top: 1.5rem;
 }
 
-/* Отступ между вступлением и первым титулом: у титулов маржины сверху обнулены. */
-.layout__text + .layout__title {
-	margin-top: 1.5rem;
+/* Отступ между оглавлением и следующим блоком; у последнего списка снизу места не нужно. */
+.layout__toc {
+	margin: 0 0 1.5rem;
+}
+
+.layout__toc:last-of-type {
+	margin: 0;
 }
 
 .layout__copyright {

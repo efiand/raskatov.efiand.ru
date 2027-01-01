@@ -1,6 +1,13 @@
 declare global {
 	type Book = 'poem' | 'tales';
 
+	type CopyrightOptions = {
+		authorTemplate?: string;
+		isManuscript?: boolean;
+		pathname?: string;
+		year?: string;
+	};
+
 	type DataItem = {
 		date?: string;
 		slug: string;

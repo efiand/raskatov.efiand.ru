@@ -38,4 +38,4 @@ function resolveManuscriptRequest(url) {
 	return { context: { isManuscript: isPrefixed }, pathname };
 }
 
-export { createApp, renderPage };
+export { createApp };

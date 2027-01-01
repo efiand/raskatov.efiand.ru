@@ -3,7 +3,7 @@ import { describe, test } from 'node:test';
 import { MANUSCRIPT_PREFIX } from '#common/constants.js';
 import { renderNavRing } from '#common/templates/nav-ring.js';
 
-describe('Шаблоны/nav-ring', () => {
+describe('Шаблоны/Кольцо навигации', () => {
 	test('Кольцо первой сказки ведёт назад к последней работе стихотворений', () => {
 		const result = renderNavRing({ pathname: '/tales/nesostoyavshayasya-svadba' });
 

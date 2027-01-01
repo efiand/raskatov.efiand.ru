@@ -1,9 +1,5 @@
 .toc {
-	margin: 0 0 1.5rem;
-}
-
-.toc:last-of-type {
-	margin: 0;
+	counter-reset: items;
 }
 
 .toc__item {

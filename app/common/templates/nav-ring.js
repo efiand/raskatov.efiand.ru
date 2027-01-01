@@ -1,3 +1,5 @@
+/// <reference path="../../../src/types/view.d.ts" />
+
 import { BOOKS, WORK_ORDER } from '#common/constants.js';
 
 /** @type {(payload: { manuscriptPrefix?: string; pathname?: string; }) => string} */

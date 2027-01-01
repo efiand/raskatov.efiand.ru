@@ -5,7 +5,7 @@ import { createRouteParams } from '#core/test-helpers/route-params.js';
 import { notFoundRoute } from '#server/routes/__/404.js';
 import { updateRoute } from '#server/routes/__/update.js';
 
-describe('Маршруты/error-pages', () => {
+describe('Маршруты/Страницы ошибок', () => {
 	test('Маршрут 404 рендерит сообщение о ненайденной странице', async () => {
 		const { page } = await notFoundRoute.GET(createRouteParams());
 

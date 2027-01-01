@@ -4,13 +4,13 @@ import '#common/configure-site.js';
 import { renderCopyright } from '#common/templates/copyright.js';
 import { getSiteConfig } from '#core/common/lib/site-config.js';
 
-describe('Шаблоны/copyright', () => {
+describe('Шаблоны/Авторское право', () => {
 	test('По умолчанию рендерит автора, год и ссылку на политику', () => {
 		const { author } = getSiteConfig();
 		const result = renderCopyright({ year: '2025' });
 
 		assert.match(result, /layout__copyright/);
-		assert.match(result, /small-text/);
+		assert.match(result, /_small/);
 		assert.match(result, new RegExp(`© ${author}, 2025`));
 		assert.match(result, /href="\/privacy"/);
 		assert.match(result, /class="text-link"/);
@@ -21,7 +21,10 @@ describe('Шаблоны/copyright', () => {
 
 	test('Поддерживает произвольный шаблон автора', () => {
 		const { author } = getSiteConfig();
-		const result = renderCopyright({ authorTemplate: '<a href="https://efiand.ru/">efiand</a>', year: '2025' });
+		const result = renderCopyright({
+			authorTemplate: /* html */ `<a href="https://efiand.ru/">efiand</a>`,
+			year: '2025',
+		});
 
 		assert.match(result, /efiand/);
 		assert.doesNotMatch(result, new RegExp(`© ${author},`));

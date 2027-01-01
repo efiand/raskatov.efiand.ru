@@ -4,14 +4,14 @@
 
 ## Реестр (`app/common/constants.js`)
 
-- `BOOKS` — `Record<Book,string>`: `dabt` («Сказки о деде Андрее и бабке Тане»), `poem` («Стихотворения»). Тип `Book` — в `src/types/view.d.ts`.
-- `WORK_DATA` — по книге массив `{ date, title }`, порядок = нумерация страниц (1-based `id`).
-- `WORK_PAGES` — производные пути `/${book}/${index+1}`; отсюда же `publicPages` (см. `mem:editions`).
+- `BOOKS` — `Record<Book,string>`: `tales` («Сказки о деде Андрее и бабке Тане»), `poem` («Стихотворения»). Тип `Book` — в `src/types/view.d.ts`.
+- `WORK_DATA` — по книге массив `{ date, slug, title }`, порядок задаёт кольцо навигации (`WORK_ORDER`).
+- `WORK_PAGES` — производные пути `/${book}/${slug}`; отсюда же `publicPages` (см. `mem:editions`).
 - `MANUSCRIPT_PREFIX` = `/manuscript`.
 
 ## HTML-контент
 
-Тело каждого произведения — файл `app/common/data/<book>/<id>.html` (dabt: 3, poem: 14). Читается `getWorkPage` через `readFile` с модульным кэшем по ключу `book/id`. Текст политики — `app/common/data/privacy.html`.
+Тело каждого произведения — файл `app/common/data/<book>/<slug>.html` (tales: 3, poem: 14). Читается `getWorkPage` через `readFile` с модульным кэшем по ключу `book/slug`. Текст политики — `app/common/data/privacy.html`.
 
 - Содержимое `.html` вставляется в `content content--poem`/`content--prose` и пропускается через `hyphenateRu` на рендере.
 - `publishedTime`/`lastmod` выводятся из mtime файла-источника (`resolveSourcePublishedTime`), поэтому правка данных должна идти вместе с обновлением файла, иначе метаданные разъедутся.
